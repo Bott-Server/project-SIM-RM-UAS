@@ -1,7 +1,7 @@
 # SIM-RM Web — Sistem Informasi Peminjaman dan Pengembalian Berkas Rekam Medis
 
 Versi **website modern** dari proyek UAS **SIM-RM** (sebelumnya berbasis *Visual Basic .NET / Visual Studio 2022 + MySQL*) untuk **Rumah Sakit STIKES Hang Tuah Surabaya — D4 Manajemen Informasi Kesehatan**.
-
+Link Website: simrm-rs-stikes-hangtuah.netlify.app
 - **Disusun oleh:** Nauval Achmad Dimas Suyanto (`2450015`)
 - **Mata Kuliah:** Pemrograman Visual
 - **Dosen Pengampu:** Agustinus Setiono, S.Kom., M.M.
