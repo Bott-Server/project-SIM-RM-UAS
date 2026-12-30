@@ -1,6 +1,7 @@
 # SIM-RM Web — Sistem Informasi Peminjaman dan Pengembalian Berkas Rekam Medis
 
 Versi **website modern** dari proyek UAS **SIM-RM** (sebelumnya berbasis *Visual Basic .NET / Visual Studio 2022 + MySQL*) untuk **Rumah Sakit STIKES Hang Tuah Surabaya — D4 Manajemen Informasi Kesehatan**.
+
 Link Website: simrm-rs-stikes-hangtuah.netlify.app
 - **Disusun oleh:** Nauval Achmad Dimas Suyanto (`2450015`)
 - **Mata Kuliah:** Pemrograman Visual
@@ -18,22 +19,6 @@ Link Website: simrm-rs-stikes-hangtuah.netlify.app
 8. **Laporan** — Filter rentang tanggal, unit, dan status; ringkasan otomatis di atas tabel; **Cetak** dengan kop surat resmi Rumah Sakit STIKES Hang Tuah Surabaya; **Export PDF** (`jsPDF` + `autoTable`) dan **Export CSV**.
 9. **Panduan & Info** — Referensi Status Berkas & Peringatan, Tips & Solusi Kendala, informasi proyek & database `simrm`, serta fitur **Backup JSON**, **Restore JSON**, dan **Reset Data Demo**.
 
-## Menjalankan Secara Lokal
-
-> **Catatan Windows PowerShell:** Jika `npm` terblokir ExecutionPolicy, gunakan `npm.cmd`.
-
-```powershell
-cd "C:\Users\No Name\.gemini\antigravity\scratch\sim-rm-web"
-npm.cmd install
-npm.cmd run dev
-```
-
-Untuk build produksi:
-
-```powershell
-npm.cmd run build
-npm.cmd run preview
-```
 
 ## Penyimpanan Data
 Saat ini data tersimpan otomatis di `localStorage` browser (`simrm_database_v1`) dengan data awal sesuai panduan PDF (7 berkas, 11 unit, dan 5 transaksi). Skema SQL untuk integrasi backend MySQL (`XAMPP` / `MariaDB`) tersedia lengkap di `database/simrm.sql`.
