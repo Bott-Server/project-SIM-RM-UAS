@@ -46,19 +46,22 @@ function loadDatabase(): SimRmDatabase {
   return seed;
 }
 
-function loadSessionUser(db: SimRmDatabase): UserAccount | null {
+function clearSavedSession() {
   try {
-    const id = localStorage.getItem(SESSION_KEY);
-    if (!id) return null;
-    return db.users.find((u) => u.id === id) ?? null;
+    localStorage.removeItem(SESSION_KEY);
   } catch {
-    return null;
+    // ignore
   }
 }
 
 export function useSimRmStore() {
   const [db, setDb] = useState<SimRmDatabase>(() => loadDatabase());
-  const [currentUser, setCurrentUser] = useState<UserAccount | null>(() => loadSessionUser(loadDatabase()));
+  const [currentUser, setCurrentUser] = useState<UserAccount | null>(null);
+
+  // Hapus sisa sesi login lama agar tampilan awal selalu mulai dari halaman Login
+  useEffect(() => {
+    clearSavedSession();
+  }, []);
 
   useEffect(() => {
     try {
@@ -80,12 +83,8 @@ export function useSimRmStore() {
           message: 'Username atau password salah. Periksa kembali data yang dimasukkan.',
         };
       }
+      clearSavedSession();
       setCurrentUser(found);
-      try {
-        localStorage.setItem(SESSION_KEY, found.id);
-      } catch {
-        // ignore
-      }
       return { ok: true, message: `Selamat datang, ${found.displayName}!` };
     },
     [db.users]
@@ -93,11 +92,7 @@ export function useSimRmStore() {
 
   const logout = useCallback(() => {
     setCurrentUser(null);
-    try {
-      localStorage.removeItem(SESSION_KEY);
-    } catch {
-      // ignore
-    }
+    clearSavedSession();
   }, []);
 
   // Derived enriched transactions
