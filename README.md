@@ -7,12 +7,8 @@ Versi **website modern** dari proyek UAS **SIM-RM** (sebelumnya berbasis *Visual
 - **Dosen Pengampu:** Agustinus Setiono, S.Kom., M.M.
 - **Database referensi:** `simrm` (skema MySQL tersedia di [`database/simrm.sql`](./database/simrm.sql))
 
-## Akun Login
-- **Username:** `admin`
-- **Password:** `admin123`
-
 ## Fitur Lengkap
-1. **Login** — Split card bertema Rumah Sakit STIKES Hang Tuah Surabaya dengan validasi akun dan tombol isi cepat akun demo.
+1. **Login** — Split card bertema Rumah Sakit STIKES Hang Tuah Surabaya dengan validasi akun petugas.
 2. **Dashboard** — Sapaan petugas, 4 kartu statistik (Total Berkas, Tersedia, Dipinjam, Terlambat >3 hari), aksi cepat, tabel *Peminjaman terbaru*, grafik distribusi per unit, dan grafik komposisi status berkas.
 3. **Data Berkas** — CRUD lengkap (`Simpan`, `Edit`, `Hapus`, `Reset`), saran **No. RM Otomatis**, pencarian cepat, dan filter status.
 4. **Data Unit** — CRUD unit peminjam (`SARAF001`–`RJ001`) yang terhubung langsung ke dropdown Peminjaman dan Laporan.
